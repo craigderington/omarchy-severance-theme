@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/themes/severance-the-other-side"
+if [[ ${1:-} == --source ]]; then
+  root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+  shift
+fi
+if [[ ! -f "$root/easter-egg/shell.qml" ]]; then
+  printf 'The Other Side is not installed. Run ./install.sh first.\n' >&2
+  exit 1
+fi
+if qs ipc -p "$root/easter-egg" call memory close >/dev/null 2>&1; then
+  exit 0
+fi
+exec qs -n -p "$root/easter-egg" "$@"

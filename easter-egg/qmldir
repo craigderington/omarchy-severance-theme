@@ -1,0 +1,4 @@
+singleton Style 1.0 Style.qml
+PlainText 1.0 PlainText.qml
+Action 1.0 Action.qml
+MemoryScene 1.0 MemoryScene.qml

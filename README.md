@@ -1,0 +1,128 @@
+# Severance: The Other Side
+
+A complete Omarchy theme about the person on either side of a divided life.
+Ink, paper, impossible architecture, a cold blue memory, and a red seam.
+
+![The Other Side](backgrounds/01-the-other-side.png)
+
+![Interactive memory seam](preview.png)
+
+Four original wallpapers are included: **The Other Side**, **The Crossing**,
+**The Unremembered Room**, and **The Threshold**. The last two are ultrawide.
+Cycle them with `omarchy theme bg next`.
+
+This is an unofficial psychological study of Severance, with original art and
+writing. The visual subject is identity, grief, consent, and the feeling that
+something human survives the partition. It avoids corporate branding and
+specific plot reveals.
+
+## Install
+
+Requires current Omarchy with Lua Hyprland config, Quickshell 0.3+, Python 3,
+and Qt Quick Controls (included with Omarchy's shell).
+
+```sh
+./install.sh --activate
+```
+
+Use `./install.sh` to install without switching themes. Existing theme files,
+launcher, Hyprland config, integration module, and previous theme name are
+backed up under `~/.local/state/omarchy/severance/backups/<timestamp>/` before
+changes. Reinstalling updates project files without duplicating the integration.
+No system files or packaged shell plugins are modified.
+
+The repository is also a conventional Omarchy theme. `colors.toml` supplies the
+full app palette; Omarchy generates Alacritty, Foot, Kitty, Ghostty, btop,
+Neovim, Helix, VS Code, browser, and other supported app configs. `shell.toml`
+themes the bar, menus, notifications, launcher, controls, and lock screen.
+The installer adds a theme-scoped Lua module to preserve the intended motion
+and comic gutters after personal look-and-feel settings load. It preserves
+layout, monitor configuration, fonts, and existing keybindings.
+
+Installing through `omarchy theme install <repo-url>` provides the palette and
+wallpaper, but Omarchy strips executable theme Lua from cloned repositories.
+Use the local installer for the full transitions and easter egg.
+
+## Find the seam
+
+Press **Super + Ctrl + Alt + S**, or run `severance-memory`.
+Pressing the shortcut again closes it. It appears on the focused monitor and
+exits fully when dismissed; no idle background process or network access.
+
+Explore three chapters: **The Divide**, **The Bleed**, and **The Choice**.
+Drag the red seam or its slider far enough to either side to expose each echo.
+Recover both echoes in each chapter to unlock **Reintegrate**. Progress stays
+in memory for the current reading only.
+
+| Key | Action |
+| --- | --- |
+| Left / Right | Move the seam |
+| Space (hold) | Look inside; release returns to the seam |
+| E | Recover the exposed echo |
+| 1 / 2 / 3 | Change chapter |
+| I | Reintegrate after six echoes |
+| M | Toggle reduced motion |
+| Tab / Shift+Tab | Navigate buttons |
+| Enter | Activate focused button |
+| Escape | Close immediately |
+
+The easter egg uses original Canvas architecture, paired narrative fragments,
+static halftone, and a movable wipe. It does not use actual memories, read user
+files, play audio, contact a service, or persist game progress. Original text
+is thematic fiction, not extracted dialogue.
+
+## Motion
+
+Windows arrive and leave like elevator doors. Workspaces cut vertically.
+Short fades create an afterimage; focused windows wear a paper-to-blue edge.
+No looping border animation, wobble, or continuous wallpaper redraw.
+Omarchy's animation toggle remains authoritative. The easter egg reads it on
+launch; `M` can reduce motion further. Set `SEVERANCE_REDUCED_MOTION=1` to force
+zero-duration transitions in the easter egg.
+
+## Preview and verification
+
+```sh
+./scripts/severance-memory --source
+python3 scripts/verify.py
+./scripts/smoke-test.sh
+python3 scripts/keyboard-test.py
+```
+
+The smoke test needs the live Wayland session. It opens the project overlay,
+checks collection gating, all six echoes, reintegration, reset, and closure
+through Quickshell IPC, then exits. It never kills the main Omarchy shell.
+The optional keyboard test requires `wtype` and `grim`; it verifies a complete
+reading with real key events, including Space with a focused button, and saves
+the previews. Pass `--installed` to check the installed launcher.
+
+## Remove
+
+Switch to another theme first, then run `./uninstall.sh`. Project-owned files
+are moved to `~/.local/state/omarchy/severance/removed/`; only the marked
+integration block is removed from `hyprland.lua`. Earlier settings remain in
+the installation backups. The original desktop can be recovered by selecting
+the theme named in a backup's `previous-theme` file.
+
+## Art and attribution
+
+The wallpapers are original AI-generated art produced with the built-in imagegen
+tool. The final prompts and output details are in `art-direction.txt`.
+No screenshots or sound assets were extracted from the television series.
+Code and original writing: MIT; see LICENSE for the fan-project notice.
+
+## More from the other side
+
+### The Unremembered Room
+
+Two torn-paper profiles contain an impossible suspended room and a staircase
+that folds back into the mind.
+
+![The Unremembered Room](backgrounds/03-the-unremembered-room.png)
+
+### The Threshold
+
+A snowy forest above the waterline; a cold office corridor reflected beneath it.
+Two versions of a person walk in opposite directions.
+
+![The Threshold](backgrounds/04-the-threshold.png)

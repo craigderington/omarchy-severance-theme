@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="800" viewBox="0 0 1440 800">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.7" fill="#101719" opacity="0.2"/></pattern></defs>
+<rect width="1440" height="800" fill="#101719"/>
+<text x="48" y="48" fill="#87b7c5" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">S / 02     •     SEVERANCE: THE OTHER SIDE</text>
+<text x="46" y="116" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="48" letter-spacing="0">A palette in two minds.</text>
+<text x="49" y="151" fill="#91a4a7" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">INK  /  PAPER  /  MEMORY  /  RUPTURE</text>
+<rect x="48" y="193" width="344" height="310" fill="#0b1113"/>
+<text x="72" y="229" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">01 / INK</text>
+<text x="72" y="479" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="1">#0B1113</text>
+<rect x="404" y="193" width="494" height="310" fill="#e7e2d3"/>
+<rect x="404" y="193" width="494" height="310" fill="url(#dots)"/>
+<text x="428" y="229" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">02 / PAPER</text>
+<text x="428" y="479" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="1">#E7E2D3</text>
+<rect x="910" y="193" width="282" height="310" fill="#87b7c5"/>
+<rect x="910" y="193" width="282" height="310" fill="url(#dots)"/>
+<text x="934" y="229" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">03 / MEMORY</text>
+<text x="934" y="479" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="1">#87B7C5</text>
+<rect x="1204" y="193" width="188" height="310" fill="#df7868"/>
+<text x="1228" y="229" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="12" letter-spacing="2">04 / RUPTURE</text>
+<text x="1228" y="479" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="1">#DF7868</text>
+<path d="M48 470H392V481H48Z M404 450H898V459H404Z" fill="#304b54"/>
+<text x="48" y="545" fill="#91a4a7" font-family="DejaVu Sans, sans-serif" font-size="11" letter-spacing="2">THE SUPPORTING CAST</text>
+<rect x="48" y="568" width="154" height="118" fill="#1d2b30"/>
+<text x="61" y="598" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">SURFACE</text>
+<text x="61" y="661" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#1D2B30</text>
+<rect x="218" y="568" width="154" height="118" fill="#304b54"/>
+<text x="231" y="598" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">SELECTION</text>
+<text x="231" y="661" fill="#e7e2d3" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#304B54</text>
+<rect x="388" y="568" width="154" height="118" fill="#71868b"/>
+<text x="401" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">MUTED</text>
+<text x="401" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#71868B</text>
+<rect x="558" y="568" width="154" height="118" fill="#a6b8a0"/>
+<text x="571" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">GREEN</text>
+<text x="571" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#A6B8A0</text>
+<rect x="728" y="568" width="154" height="118" fill="#d9c697"/>
+<text x="741" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">YELLOW</text>
+<text x="741" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#D9C697</text>
+<rect x="898" y="568" width="154" height="118" fill="#d7a27b"/>
+<text x="911" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">ORANGE</text>
+<text x="911" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#D7A27B</text>
+<rect x="1068" y="568" width="154" height="118" fill="#b5a3b9"/>
+<text x="1081" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">MAGENTA</text>
+<text x="1081" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#B5A3B9</text>
+<rect x="1238" y="568" width="154" height="118" fill="#a5ced0"/>
+<text x="1251" y="598" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1">CYAN</text>
+<text x="1251" y="661" fill="#101719" font-family="DejaVu Sans, sans-serif" font-size="15" letter-spacing="0">#A5CED0</text>
+<path d="M48 731H1392" stroke="#71868b" stroke-opacity=".4"/>
+<text x="48" y="765" fill="#91a4a7" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1.5">EXACT TOKENS FROM COLORS.TOML</text>
+<text x="1000" y="765" fill="#87b7c5" font-family="DejaVu Sans, sans-serif" font-size="10" letter-spacing="1.5">TWO SELVES. ONE COLOR STORY.</text>
+</svg>

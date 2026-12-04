@@ -3,13 +3,23 @@
 A complete Omarchy theme about the person on either side of a divided life.
 Ink, paper, impossible architecture, a cold blue memory, and a red seam.
 
-![The Other Side](backgrounds/01-the-other-side.png)
+## Theme colors
+
+![Theme color collage](docs/theme-palette.svg)
+
+## Wallpapers
+
+| The Other Side | The Crossing |
+| --- | --- |
+| [![The Other Side](backgrounds/01-the-other-side.png)](backgrounds/01-the-other-side.png) | [![The Crossing](backgrounds/02-the-crossing.png)](backgrounds/02-the-crossing.png) |
+| **The Unremembered Room** | **The Threshold** |
+| [![The Unremembered Room](backgrounds/03-the-unremembered-room.png)](backgrounds/03-the-unremembered-room.png) | [![The Threshold](backgrounds/04-the-threshold.png)](backgrounds/04-the-threshold.png) |
+
+Cycle all four with `omarchy theme bg next`. The last two are ultrawide.
+
+## The memory seam
 
 ![Interactive memory seam](preview.png)
-
-Four original wallpapers are included: **The Other Side**, **The Crossing**,
-**The Unremembered Room**, and **The Threshold**. The last two are ultrawide.
-Cycle them with `omarchy theme bg next`.
 
 This is an unofficial psychological study of Severance, with original art and
 writing. The visual subject is identity, grief, consent, and the feeling that
@@ -29,7 +39,11 @@ Use `./install.sh` to install without switching themes. Existing theme files,
 launcher, Hyprland config, integration module, and previous theme name are
 backed up under `~/.local/state/omarchy/severance/backups/<timestamp>/` before
 changes. Reinstalling updates project files without duplicating the integration.
-No system files or packaged shell plugins are modified.
+No system files or packaged shell plugins are modified. The wallpaper extension
+patches the active user-owned background clone, or creates one with
+`omarchy plugin clone omarchy.background`. Its original code and shell settings
+are backed up under `~/.local/state/omarchy/severance/wallpaper-backups/`.
+Uninstall reverses only the recorded edits and preserves the background clone.
 
 The repository is also a conventional Omarchy theme. `colors.toml` supplies the
 full app palette; Omarchy generates Alacritty, Foot, Kitty, Ghostty, btop,
@@ -75,6 +89,9 @@ is thematic fiction, not extracted dialogue.
 
 Windows arrive and leave like elevator doors. Workspaces cut vertically.
 Short fades create an afterimage; focused windows wear a paper-to-blue edge.
+Wallpaper changes open in three staggered graphic-novel strips, with a faint
+afterimage and red/blue registration edges. All outputs wait for decoded images
+before the shared 280ms reveal begins. The effect runs only for this theme.
 No looping border animation, wobble, or continuous wallpaper redraw.
 Omarchy's animation toggle remains authoritative. The easter egg reads it on
 launch; `M` can reduce motion further. Set `SEVERANCE_REDUCED_MOTION=1` to force
@@ -111,18 +128,3 @@ tool. The final prompts and output details are in `art-direction.txt`.
 No screenshots or sound assets were extracted from the television series.
 Code and original writing: MIT; see LICENSE for the fan-project notice.
 
-## More from the other side
-
-### The Unremembered Room
-
-Two torn-paper profiles contain an impossible suspended room and a staircase
-that folds back into the mind.
-
-![The Unremembered Room](backgrounds/03-the-unremembered-room.png)
-
-### The Threshold
-
-A snowy forest above the waterline; a cold office corridor reflected beneath it.
-Two versions of a person walk in opposite directions.
-
-![The Threshold](backgrounds/04-the-threshold.png)

@@ -4,11 +4,13 @@ import os
 import shutil
 import subprocess
 import sys
+from wallpaper_motion import remove_motion
 config=Path(os.environ.get("XDG_CONFIG_HOME",Path.home()/".config"))
 state=Path(os.environ.get("XDG_STATE_HOME",Path.home()/".local/state"))
 current=state/"omarchy/current/theme.name"
 if current.exists() and current.read_text().strip()=="severance-the-other-side":
     sys.exit("Switch to another theme with omarchy theme set <name>, then uninstall.")
+remove_motion(config,state)
 hypr=config/"hypr/hyprland.lua"
 start="-- BEGIN severance-the-other-side"
 end="-- END severance-the-other-side"

@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import sys
+from wallpaper_motion import install_motion
 
 root = Path(__file__).resolve().parents[1]
 config = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
@@ -43,6 +44,7 @@ if start not in content:
     with hyprland.open("a") as output:
         output.write('\n'+start+'\nrequire("hypr.severance")\n'+end+'\n')
 print(f"Installed: {destination}\nBackup: {backup}", flush=True)
+install_motion(root,config,state)
 if "--activate" in sys.argv:
     subprocess.run(["omarchy","theme","set",slug], check=True)
 subprocess.run(["hyprctl","reload"], check=True)

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 // A three-panel memory cut. Uses the host's decoded incoming texture and mask.
 // No timers, extra wallpaper decodes, network, or work while the desktop is still.

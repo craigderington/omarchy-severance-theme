@@ -25,7 +25,7 @@ tile(404,193,494,310,'foreground','02 / PAPER',texture=True)
 tile(910,193,282,310,'accent','03 / MEMORY',texture=True)
 tile(1204,193,188,310,'red','04 / RUPTURE')
 # Split registration plates connect the poster to the wallpaper motion.
-parts.append(f'<path d="M48 470H392V481H48Z M404 450H898V459H404Z" fill="{c["selection"]}"/>')
+parts.append(f'<path d="M48 420H392V431H48Z M404 420H898V429H404Z" fill="{c["selection"]}"/>')
 text(48,545,'THE SUPPORTING CAST',11,c['dark_foreground'],2)
 keys=[('lighter_background','SURFACE',True),('selection','SELECTION',True),('muted','MUTED',False),('green','GREEN',False),('yellow','YELLOW',False),('orange','ORANGE',False),('magenta','MAGENTA',False),('cyan','CYAN',False)]
 for i,(key,label,dark) in enumerate(keys):

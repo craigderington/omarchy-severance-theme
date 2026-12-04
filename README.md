@@ -44,6 +44,8 @@ patches the active user-owned background clone, or creates one with
 `omarchy plugin clone omarchy.background`. Its original code and shell settings
 are backed up under `~/.local/state/omarchy/severance/wallpaper-backups/`.
 Uninstall reverses only the recorded edits and preserves the background clone.
+The installer restarts a running shell when the background code changes, so
+cached QML components cannot leave the previous effect active.
 
 The repository is also a conventional Omarchy theme. `colors.toml` supplies the
 full app palette; Omarchy generates Alacritty, Foot, Kitty, Ghostty, btop,
@@ -104,6 +106,8 @@ zero-duration transitions in the easter egg.
 python3 scripts/verify.py
 ./scripts/smoke-test.sh
 python3 scripts/keyboard-test.py
+python3 scripts/test-wallpaper-motion.py
+python3 scripts/test-wallpaper-live.py
 ```
 
 The smoke test needs the live Wayland session. It opens the project overlay,
@@ -112,6 +116,9 @@ through Quickshell IPC, then exits. It never kills the main Omarchy shell.
 The optional keyboard test requires `wtype` and `grim`; it verifies a complete
 reading with real key events, including Space with a focused button, and saves
 the previews. Pass `--installed` to check the installed launcher.
+The wallpaper tests cover reversible integration, synchronized rendering across
+all outputs, rapid selections, and the final image handoff. The live check
+restores the original wallpaper afterward.
 
 ## Remove
 

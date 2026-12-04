@@ -59,12 +59,19 @@ def patch_text(source):
         // Brief plate misregistration, then the old self falls away.
         scale: root.severanceTransition ? 1 + 0.012*root.revealProgress : 1
         opacity: root.severanceTransition ? 1 - 0.85*root.revealProgress : 1""")
-    match=re.search(r'        id: incomingFrame\n        anchors.fill: parent(?:\n        //[^\n]*)*\n        scale: ([^\n]+)',text)
+    frame_start=text.index('id: incomingFrame')
+    frame_end=text.index('readonly property string framePath',frame_start)
+    frame=text[frame_start:frame_end]
+    match=re.search(r'(?m)^([ ]*)scale: ([^\n]+)$',frame)
     if match:
-        old=match.group(0)
-        replace(old,old[:old.rfind('scale: ')]+ 'scale: root.severanceTransition ? 1 + 0.018*(1-root.revealProgress) : ('+match.group(1)+')')
+        replace(match.group(0),match.group(1)+'scale: root.severanceTransition ? 1 + 0.018*(1-root.revealProgress) : ('+match.group(2)+')')
     else:
-        replace('          id: incomingFrame\n          anchors.fill: parent','          id: incomingFrame\n          anchors.fill: parent\n          scale: root.severanceTransition ? 1 + 0.018*(1-root.revealProgress) : 1') if '          id: incomingFrame' in text else replace('        id: incomingFrame\n        anchors.fill: parent','        id: incomingFrame\n        anchors.fill: parent\n        scale: root.severanceTransition ? 1 + 0.018*(1-root.revealProgress) : 1')
+        match=re.search(r'(?m)^([ ]*)anchors.fill: parent$',frame)
+        if not match: raise ValueError('Incoming image anchors were not found')
+        prefix=text[:frame_start]
+        # Include the incomingFrame id so this anchor cannot match another image.
+        old=frame[:match.end()]
+        replace(old,old+'\n'+match.group(1)+'scale: root.severanceTransition ? 1 + 0.018*(1-root.revealProgress) : 1')
     replace('        readonly property real slant: -0.18', """        SeverancePanels {
           anchors.fill: parent
           progress: root.revealProgress
@@ -123,7 +130,27 @@ def find_clone(config):
     subprocess.run(["omarchy","plugin","clone","omarchy.background"],check=True)
     return find_clone(config)
 
-def install_motion(root,config,state):
+def refresh_shell(activate):
+    if not activate: return
+    try:
+        ping=subprocess.run(["omarchy-shell","shell","ping"],capture_output=True,timeout=3)
+    except (FileNotFoundError,subprocess.TimeoutExpired): return
+    if ping.returncode!=0:
+        print("Wallpaper code will load on the next shell start")
+        return
+    # Hot reload can retain compiled components. A restart loads the new code.
+    env=dict(os.environ)
+    runtime=Path(env.get("XDG_RUNTIME_DIR",f"/run/user/{os.getuid()}"))
+    display=Path(env.get("WAYLAND_DISPLAY","")).name
+    for lock in (runtime/"hypr").glob("*/hyprland.lock"):
+        try: lines=lock.read_text().splitlines()
+        except OSError: continue
+        if len(lines)>1 and lines[1]==display:
+            env["HYPRLAND_INSTANCE_SIGNATURE"]=lock.parent.name
+            break
+    subprocess.run(["omarchy","restart","shell"],check=True,env=env)
+
+def install_motion(root,config,state,activate=True):
     shell=config/"omarchy/shell.json"
     if not shell.exists():
         print("No shell.json; wallpaper extension was not installed")
@@ -137,9 +164,11 @@ def install_motion(root,config,state):
     component=clone/"SeverancePanels.qml"
     record=state/"omarchy/severance/wallpaper-motion.json"
     source=target.read_text()
+    changed=False
     if MARKER not in source:
         text,changes=patch_text(source)
-        if component.exists(): raise ValueError("An unrelated SeverancePanels.qml already exists")
+        if component.exists() and component.read_bytes() != (root/"wallpaper/SeverancePanels.qml").read_bytes():
+            raise ValueError("An unrelated SeverancePanels.qml already exists")
         shutil.copy2(target,backup/"Background.qml")
         payload={"target":str(target),"component":str(component),"changes":changes,"originalSha256":hashlib.sha256(source.encode()).hexdigest(),"backup":str(backup)}
         # Component goes first so a hot reload never sees an undefined QML type.
@@ -148,14 +177,18 @@ def install_motion(root,config,state):
         temporary=target.with_suffix(".qml.severance-stage")
         temporary.write_text(text)
         temporary.replace(target)
+        changed=True
     else:
         if not record.exists() or json.loads(record.read_text())["target"]!=str(target):
             raise ValueError("Existing motion patch has no matching removal record")
         unpatch_text(source,json.loads(record.read_text())["changes"])
-        shutil.copy2(root/"wallpaper/SeverancePanels.qml",component)
+        if component.read_bytes() != (root/"wallpaper/SeverancePanels.qml").read_bytes():
+            shutil.copy2(root/"wallpaper/SeverancePanels.qml",component)
+            changed=True
+    if changed: refresh_shell(activate)
     print(f"Wallpaper motion installed in {clone}; backup: {backup}")
 
-def remove_motion(config,state):
+def remove_motion(config,state,activate=True):
     record=state/"omarchy/severance/wallpaper-motion.json"
     if not record.exists(): return
     payload=json.loads(record.read_text())
@@ -169,6 +202,7 @@ def remove_motion(config,state):
     target.write_text(text)
     # Keep the now-unused component until the host has reloaded the restored code.
     shutil.move(str(record),str(backup/"wallpaper-motion.json"))
+    refresh_shell(activate)
     print(f"Removed Severance motion; original background clone restored, backup: {backup}")
 
 if __name__=="__main__":

@@ -2,10 +2,10 @@
 -- Pure theme surface. No window rules, layout changes, input or processes.
 local active = { colors = { "rgb(87b7c5)", "rgb(e7e2d3)" }, angle = 90 }
 hl.config({
-  general = { gaps_in = 6, gaps_out = 12, border_size = 2,
+  general = { gaps_in = 4, gaps_out = 4, border_size = 2,
     col = { active_border = active, inactive_border = "rgba(53676d88)" } },
   group = { col = { border_active = active, border_inactive = "rgba(53676d88)" } },
-  decoration = { rounding = 1, dim_inactive = true, dim_strength = 0.14,
+  decoration = { rounding = 8, dim_inactive = true, dim_strength = 0.14,
     blur = { enabled = true, size = 4, passes = 2, noise = 0.018, contrast = 1.02, brightness = 0.90 },
     shadow = { enabled = true, range = 18, render_power = 3, color = "rgba(020709bb)" } },
 })

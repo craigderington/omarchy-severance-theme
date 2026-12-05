@@ -28,6 +28,15 @@ specific plot reveals.
 
 ## Install
 
+Install the theme directly from GitHub:
+
+```sh
+omarchy theme install https://github.com/craigderington/omarchy-severance-theme
+```
+
+This installs the palette and wallpapers. For the full transitions and easter
+egg, use the local installer below.
+
 Requires current Omarchy with Lua Hyprland config, Quickshell 0.3+, Python 3,
 and Qt Quick Controls (included with Omarchy's shell).
 

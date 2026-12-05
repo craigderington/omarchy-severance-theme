@@ -14,8 +14,19 @@ Ink, paper, impossible architecture, a cold blue memory, and a red seam.
 | [![The Other Side](backgrounds/01-the-other-side.png)](backgrounds/01-the-other-side.png) | [![The Crossing](backgrounds/02-the-crossing.png)](backgrounds/02-the-crossing.png) |
 | **The Unremembered Room** | **The Threshold** |
 | [![The Unremembered Room](backgrounds/03-the-unremembered-room.png)](backgrounds/03-the-unremembered-room.png) | [![The Threshold](backgrounds/04-the-threshold.png)](backgrounds/04-the-threshold.png) |
+| **The Handoff** | |
+| [![The Handoff](backgrounds/05-the-handoff.png)](backgrounds/05-the-handoff.png) | |
 
-Cycle all four with `omarchy theme bg next`. The last two are ultrawide.
+Cycle all five with `omarchy theme bg next`. The Unremembered Room and
+The Threshold are ultrawide. The Handoff follows the innie/outtie change in
+the elevator: one person, two lives, separated by a red memory seam.
+
+## Share image
+
+[![Five wallpapers and the memory-seam Easter egg](docs/twitter-collage.png)](docs/twitter-collage.png)
+
+Download [the Twitter collage](docs/twitter-collage.png) to share the full set
+and a glimpse of the interactive Easter egg.
 
 ## The memory seam
 
